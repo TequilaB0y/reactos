@@ -3476,6 +3476,10 @@ NtDuplicateObject(IN HANDLE SourceProcessHandle,
         _SEH2_END;
     }
 
+    OBTRACE(OB_HANDLE_DEBUG,
+            "%s: - Find kernel object by handle with DUPLICATE privilege.\n",
+            __FUNCTION__);
+
     /* Now reference the input handle */
     Status = ObReferenceObjectByHandle(SourceProcessHandle,
                                        PROCESS_DUP_HANDLE,
